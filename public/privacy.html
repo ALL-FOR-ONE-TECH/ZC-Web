@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Zero-Channel</title>
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.png" alt="Zero-Channel Logo" class="brand-logo" width="36" height="36" />
+        <div class="brand-meta">
+          <span class="brand-text">Zero-Channel</span>
+          <span class="brand-tag mono">Privacy Policy</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+  <main class="legal-page">
+    <div class="container legal-container">
+      <article class="glass-card legal-card">
+        <h1>Privacy Policy</h1>
+        <p class="legal-effective mono">Effective Date: 2026-11-29 &nbsp;•&nbsp; Software: Zero-Channel Sovereign Mesh</p>
+
+        <p>
+          Zero-Channel is a local-first, peer-to-peer (P2P) communications application designed so that your identity,
+          messages, and files remain under your own custody.
+        </p>
+
+        <h2>1. Zero Central Telemetry &amp; No Data Selling</h2>
+        <ul>
+          <li>Zero-Channel operates <strong>without central application servers</strong>, analytics SDKs, advertising trackers, or crash-telemetry harvesters.</li>
+          <li>The authors and contributors do <strong>not</strong> collect, store, sell, rent, or have access to your messages, files, voice/video streams, or private keys.</li>
+        </ul>
+
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>The following data is stored <strong>only on your local machine</strong> (under your OS user data directory / configured storage path):</p>
+        <ul>
+          <li><strong>Cryptographic Identity:</strong> Your Ed25519 / X25519 keys remain strictly on your device.</li>
+          <li><strong>Messages &amp; Storage:</strong> Direct messages and server channel histories are encrypted at rest on local disk.</li>
+          <li><strong>Preferences &amp; Optional Progression:</strong> Local UI settings, Youth Protection PIN/TOTP configuration, and optional local progression data.</li>
+        </ul>
+
+        <h2>3. Data Shared Peer-to-Peer (Only When You Connect)</h2>
+        <p>When you connect to peers, join a server, or open a share/tunnel link, data is transmitted directly or through your chosen relay/tunnel:</p>
+        <ul>
+          <li><strong>End-to-End Encrypted Payloads:</strong> Messages and voice/screen-share media use <code>Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s</code> encryption.</li>
+          <li><strong>Presence &amp; Optional Profile Fields:</strong> Your display name, avatar/banner URL (if set), and optional persona are shared with connected peers.</li>
+          <li><strong>Live Activity Status (Opt-In / Toggleable):</strong> When enabled, Zero-Channel inspects local foreground window titles and running processes solely to display an activity label to your peers. You can disable this at any time in <strong>Settings → Profile → Share Live Activity Status</strong>.</li>
+        </ul>
+
+        <h2>4. Third-Party Services &amp; External Links</h2>
+        <p>Zero-Channel integrates optional third-party tools and protocols that you initiate:</p>
+        <ul>
+          <li><strong>Cloudflare Quick Tunnels:</strong> When active, tunnel traffic passes through Cloudflare's edge network according to Cloudflare's Privacy Policy and Terms.</li>
+          <li><strong>Cloud Connectors (e.g., Google Drive, S3):</strong> Only activated if you explicitly link and authorize your own account/connector.</li>
+          <li><strong>External Media / GIFs:</strong> Fetching external URLs or GIFs contacts the target host directly from your device.</li>
+        </ul>
+
+        <h2>5. Youth &amp; Safety Controls</h2>
+        <p>
+          Zero-Channel includes a <strong>Protected Youth Shield</strong> (TOTP / PIN guard, stranger-media blur, and local safety
+          incident alerts) to help parents and guardians protect minors on the local device.
+        </p>
+
+        <h2>6. Contact &amp; Changes</h2>
+        <p>
+          Updates to this Privacy Policy are published in the repository (<code>PRIVACY.md</code>). By continuing to use
+          Zero-Channel after updates, you accept the revised policy.
+        </p>
+        <p>
+          Contact: <a href="https://github.com/karthikeyanV2K/ZC/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+        </p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/logo.png" alt="Zero-Channel" width="24" height="24" />
+        <span>© 2026 Zero-Channel Sovereign Mesh Contributors</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

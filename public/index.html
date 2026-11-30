@@ -3,15 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-Channel — Sovereign P2P Encrypted Communication</title>
-  <meta
-    name="description"
-    content="Zero-Channel is a sovereign, end-to-end encrypted P2P voice, video, screen-share, and workspace app. No central servers. Direct updates. Community-sponsored D1 relay."
-  />
+
+  <!-- PRIMARY SEO -->
+  <title>Zero-Channel — Sovereign P2P Encrypted Mesh, Voice, Video &amp; Developer Node</title>
+  <meta name="description" content="Zero-Channel is a pure-Rust sovereign P2P communications, 48kHz Opus voice, 60FPS DXGI screen-share, and encrypted .zc_vault workspace node. Zero central servers, zero Electron bloat, Noise_IKpsk2 E2EE, and Ed25519 identity." />
+  <meta name="keywords" content="Zero-Channel, sovereign mesh, P2P encrypted chat, Rust desktop app, Noise_IKpsk2, ChaCha20-Poly1305, Ed25519 identity, 60FPS DXGI screen share, 48kHz Opus voice, decentralized communication, encrypted file vault, IPC bot workspace" />
+  <meta name="author" content="karthikeyanV2K" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://karthikeyanv2k.github.io/ZC-Web/" />
+
+  <!-- OPEN GRAPH (Facebook, LinkedIn, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zero-Channel" />
+  <meta property="og:title" content="Zero-Channel — Free P2P Encrypted Voice, Video & Chat App" />
+  <meta property="og:description" content="Open-source Rust desktop app for E2EE P2P chat, 48kHz Opus voice/video calls, 60FPS DXGI screen sharing, and local-first bot automation. Zero central servers, zero telemetry." />
+  <meta property="og:image" content="https://karthikeyanv2k.github.io/ZC-Web/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://karthikeyanv2k.github.io/ZC-Web/" />
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-Channel — Free P2P Encrypted Voice, Video & Chat App" />
+  <meta name="twitter:description" content="Open-source Rust desktop app. E2EE P2P chat, 48kHz voice, 60FPS screen share. Zero servers. Zero bloat." />
+  <meta name="twitter:image" content="https://karthikeyanv2k.github.io/ZC-Web/assets/og-preview.png" />
+
+  <!-- JSON-LD STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Zero-Channel",
+    "operatingSystem": "Windows, macOS, Linux",
+    "applicationCategory": "CommunicationApplication",
+    "applicationSubCategory": "Voice & Video Chat",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Zero-Channel is a free, open-source, end-to-end encrypted P2P voice, video, and chat application built in pure Rust with zero central servers, zero Electron bloat, and zero telemetry.",
+    "downloadUrl": "https://github.com/karthikeyanV2K/ZC/releases",
+    "softwareVersion": "2.0.3",
+    "author": {
+      "@type": "Person",
+      "name": "karthikeyanV2K",
+      "url": "https://github.com/karthikeyanV2K"
+    },
+    "license": "https://github.com/karthikeyanV2K/ZC/blob/main/LICENSE",
+    "screenshot": "https://karthikeyanv2k.github.io/ZC-Web/assets/app-preview.png",
+    "featureList": [
+      "End-to-End Encrypted P2P Chat (Noise_IKpsk2 + ChaCha20-Poly1305)",
+      "48kHz Opus Voice & Video Calls",
+      "60FPS DXGI Hardware Screen Sharing",
+      "Ed25519 Permanent Cryptographic Identity",
+      "Zero Central Servers & Zero Telemetry",
+      "Pure Rust Native GUI (egui + wgpu + mimalloc)",
+      "Encrypted .zc_vault Google Drive Backup",
+      "Direct In-App Self-Updater (~2s swap)",
+      "IPC CLI Bot & Visual Terminal Workspace",
+      "Custom Cloud Tunnel Bridge (Cloudflare / Railway / LAN)",
+      "Built-in DLP Shannon Entropy Scanner",
+      "Youth Protection Shield (TOTP/PIN Guard)"
+    ]
+  }
+  </script>
+
+  <!-- FAQ JSON-LD for Search Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Zero-Channel really free and open source?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Zero-Channel is 100% free and open-source under the MIT License with Sovereign Node EULA Rider. Source code is on GitHub at github.com/karthikeyanV2K/ZC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Zero-Channel use central servers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Zero-Channel is fully peer-to-peer. A lightweight Cloudflare D1 resolver handles blind discovery beacons, but all messages, calls, and files travel directly between peers with Noise_IKpsk2 encryption."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Zero-Channel different from Discord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Discord stores your messages on their servers and uses Electron (Chromium). Zero-Channel encrypts everything end-to-end, runs peer-to-peer with zero central databases, and is built in pure Rust (egui + wgpu) with zero Chromium bloat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What operating systems does Zero-Channel support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Zero-Channel supports Windows 10/11 (x86_64 and ARM64), macOS (Apple Silicon and Intel), and Linux (x86_64 AppImage and binary)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -21,165 +126,684 @@
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
+  <!-- STICKY HEADER -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">ZC</span>
-        <span class="brand-text">Zero-Channel</span>
+      <a href="#top" class="brand" aria-label="Zero-Channel Home">
+        <img src="./assets/logo.png" alt="Zero-Channel Logo" class="brand-logo" width="36" height="36" />
+        <div class="brand-meta">
+          <span class="brand-text">Zero-Channel</span>
+          <span class="brand-tag mono">v2.0.3 • Pure Rust • Free &amp; Open Source</span>
+        </div>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#sovereignty">Sovereignty</a>
         <a href="#features">Features</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#sponsor">Sponsor D1</a>
-        <a
-          href="https://github.com/karthikeyanV2K/ZC/releases"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-sm btn-primary"
-        >Download</a>
+        <a href="#screenshots">Showcase</a>
+        <a href="#compare">Matrix</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sponsor" class="nav-sponsor">♥ Sponsor</a>
+        <button type="button" class="cmdk-trigger mono" id="cmdk-trigger" title="Open Command Palette (Ctrl+K / ⌘K)">
+          <span>⌘K</span>
+        </button>
       </nav>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" id="nav-toggle">☰</button>
     </div>
   </header>
 
   <main id="top">
+    <!-- ═══════════════════════ HERO ═══════════════════════ -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="badge-pill">
-          <span class="dot"></span>
-          <span>Sovereign P2P • Ed25519 Signed Updates • Zero Central DB</span>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-pill">
+            <span class="dot"></span>
+            <span>Pure Rust • End-to-End Encrypted • Zero Central Servers</span>
+          </div>
+          <h1>
+            Your Voice. Your Keys.<br />
+            <span class="gradient-text">Zero Middlemen.</span>
+          </h1>
+          <p class="hero-sub">
+            Crystal-clear <strong>48kHz voice</strong>, <strong>60FPS screen sharing</strong>, and encrypted team
+            channels — running peer-to-peer in pure Rust. No corporate servers. No browser bloat.
+            No one listening in.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary btn-lg" id="hero-dl-btn">
+              ⬇ Download Free — Windows, macOS, Linux
+            </a>
+            <a
+              href="https://github.com/karthikeyanV2K/ZC"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              View Source on GitHub ↗
+            </a>
+          </div>
+          <p class="hero-microcopy mono" id="hero-microcopy">
+            No account • No phone number • No telemetry • MIT Licensed
+          </p>
+
+          <div class="trust-bar">
+            <div class="trust-item">
+              <span class="trust-icon">🔓</span>
+              <span>MIT Licensed</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">🛡️</span>
+              <span>E2EE by Default</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">🚫</span>
+              <span>No Account Required</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon">💰</span>
+              <span>100% Free Forever</span>
+            </div>
+          </div>
         </div>
-        <h1>
-          Own Your Voice.<br />
-          <span class="gradient-text">Own Your Network.</span>
-        </h1>
-        <p class="hero-sub">
-          Zero-Channel is a lightweight native desktop app for encrypted P2P chat,
-          low-latency voice &amp; video calls, 60FPS screen sharing, and local-first
-          bot automation — built in Rust with zero corporate telemetry.
-        </p>
-        <div class="hero-actions">
-          <a
-            href="https://github.com/karthikeyanV2K/ZC/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >Download Latest Release</a>
-          <a href="#sponsor" class="btn btn-secondary">
-            Sponsor $5/mo D1 Maintenance
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-card">
-            <span class="stat-val">E2EE P2P</span>
-            <span class="stat-lbl">QUIC + Noise / Ed25519</span>
+
+        <div class="hero-showcase">
+          <div class="window-frame">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="window-title mono">Zero-Channel — Sovereign Mesh</span>
+              <span class="window-badge mono">ChaCha20-Poly1305 E2EE</span>
+            </div>
+            <img
+              src="./assets/app-preview.png"
+              alt="Zero-Channel desktop application showing encrypted mesh server channels, Cloudflare tunnel status, Memory Guard telemetry at 298.1 MB, Voice Lounge, and E2EE badge"
+              class="app-screenshot"
+              width="1440"
+              height="900"
+              loading="eager"
+            />
           </div>
-          <div class="stat-card">
-            <span class="stat-val">60 FPS</span>
-            <span class="stat-lbl">Hardware Screen Share</span>
+          <div class="floating-chip chip-tl mono">
+            <span class="chip-dot"></span> Noise_IK + Ed25519 Franking Proofs
           </div>
-          <div class="stat-card">
-            <span class="stat-val">~2s Swap</span>
-            <span class="stat-lbl">Direct In-App Self-Update</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-val">100% Free</span>
-            <span class="stat-lbl">Open &amp; Self-Hostable</span>
+          <div class="floating-chip chip-br mono">
+            Memory Guard: 298.1 MB • Tunnel: Cloudflare Up
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ═══════════════════════ THE SOVEREIGN STANDARD ═══════════════════════ -->
+    <section id="sovereignty" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">THE ZERO-CHANNEL STANDARD</span>
+          <h2>Built for Ownership, Not Rented Clouds</h2>
+          <p>
+            Most modern communication tools trade your privacy and system RAM for convenience. Zero-Channel
+            is architected from the ground up as a sovereign peer node — you hold the keys, the storage, and the wire.
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="glass-card problem-card">
+            <span class="problem-icon">🔑</span>
+            <h3>Cryptographic Custody</h3>
+            <p>Your <code>Ed25519</code> keypair in <code>.node_identity</code> is your permanent handle (<code>@name#xxxx</code>). No email, no phone number, and no central auth server that can lock you out.</p>
+          </article>
+          <article class="glass-card problem-card">
+            <span class="problem-icon">⚡</span>
+            <h3>Native Rust, Zero Browser</h3>
+            <p>Compiled directly to machine code with <code>egui</code>, <code>wgpu</code>, and <code>mimalloc</code>. Sub-millisecond frame pacing and Win32 DXGI capture without a 400 MB browser wrapper.</p>
+          </article>
+          <article class="glass-card problem-card">
+            <span class="problem-icon">🛰️</span>
+            <h3>Resilient 3-Tier Mesh</h3>
+            <p>Connect directly on LAN or traverse strict CGNATs with ephemeral Cloudflare Tunnels and custom Railway Tunnel Bridges — while keeping every payload <code>Noise_IKpsk2</code> encrypted.</p>
+          </article>
+        </div>
+
+        <div class="solution-banner glass-card">
+          <div class="solution-text">
+            <h3>Zero-Knowledge by Architecture</h3>
+            <p>
+              Every message, voice stream, and file transfer is sealed with
+              <code>Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s</code> before leaving your machine.
+              Even the discovery relay only sees blind HMAC-SHA256 beacons — never your contacts, messages, or keys.
+            </p>
+          </div>
+          <div class="solution-stats">
+            <div class="stat-pill"><span class="stat-num mono">0</span><span class="stat-unit">Central DBs</span></div>
+            <div class="stat-pill"><span class="stat-num mono">0</span><span class="stat-unit">Analytics SDKs</span></div>
+            <div class="stat-pill"><span class="stat-num mono">0</span><span class="stat-unit">Bytes Collected</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive Sovereign Proof Lab (Tailscale + Mullvad Pattern) -->
+        <div class="proof-lab-grid">
+          <div class="glass-card proof-card">
+            <div class="proof-head">
+              <span class="eyebrow">LIVE IDENTITY PROOF</span>
+              <span class="mono proof-badge">WebCrypto SHA-256</span>
+            </div>
+            <h3>Try Zero-Signup Handle Derivation</h3>
+            <p class="proof-sub">Type any alias — Zero-Channel derives your canonical handle locally from your keypair. No email or phone needed.</p>
+            <div class="handle-sim">
+              <label for="alias-input" class="sr-only">Alias</label>
+              <input type="text" id="alias-input" class="mono handle-input" value="mr.v2k" maxlength="20" placeholder="Enter alias..." />
+              <div class="handle-output mono" id="handle-output">@mr.v2k#bb24</div>
+            </div>
+            <div class="pubkey-preview mono" id="pubkey-preview">ed25519: 9f84c1a0e3...7b2d (local custody only)</div>
+          </div>
+
+          <div class="glass-card proof-card">
+            <div class="proof-head">
+              <span class="eyebrow">LIVE WIRE INSPECTOR</span>
+              <div class="wire-toggle" role="group" aria-label="Wire View Mode">
+                <button type="button" class="wire-btn active" data-wire="relay">What Relay Sees</button>
+                <button type="button" class="wire-btn" data-wire="peer">What Peer Sees</button>
+              </div>
+            </div>
+            <h3>Inspect the Sovereign Mesh</h3>
+            <div class="mesh-diagram mono" id="mesh-diagram">
+              <div class="mesh-node">You<br /><span class="mesh-sub">@mr.v2k</span></div>
+              <div class="mesh-link">
+                <span class="mesh-packet" id="mesh-packet">Noise_IKpsk2 + ChaCha20</span>
+                <div class="mesh-line"></div>
+              </div>
+              <div class="mesh-node mesh-relay">Relay / ISP<br /><span class="mesh-sub" id="mesh-relay-sub">Blind Beacon</span></div>
+              <div class="mesh-link">
+                <span class="mesh-packet">E2EE Sealed</span>
+                <div class="mesh-line"></div>
+              </div>
+              <div class="mesh-node">Peer<br /><span class="mesh-sub">@squad</span></div>
+            </div>
+            <pre class="wire-payload mono" id="wire-payload">{ "beacon": "hmac_sha256(9a4f...c812)", "cipher": "0x7e2b91... (unreadable)" }</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ FEATURES ═══════════════════════ -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Built for Speed, Privacy &amp; Sovereignty</h2>
-          <p>Everything you need to run private rooms, calls, and automations without handing your data to a third party.</p>
+          <span class="eyebrow">ENGINEERED WITHOUT COMPROMISE</span>
+          <h2>Everything You Need. Real Native Power.</h2>
+          <p>Explore every module inside Zero-Channel — built natively in Rust for speed, privacy, and total ownership.</p>
         </div>
-        <div class="feature-grid">
-          <article class="glass-card">
-            <div class="card-icon">🔐</div>
-            <h3>End-to-End Encrypted P2P</h3>
-            <p>Direct peer connections with cryptographic identity keys. Messages and media never sit unencrypted in a central database.</p>
+
+        <div class="feature-showcase-grid">
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/screenshot-voice.png" data-zoom-alt="Zero-Channel Voice Stage with 48kHz Opus E2EE, DXGI Screen Share, and Voice Isolation">
+              <img src="./assets/screenshot-voice.png" alt="Zero-Channel Voice Stage with 48kHz Opus E2EE and DXGI Share Screen" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">🎙️</span>
+                <span class="feature-tag mono">cpal • WASAPI • DXGI 60FPS</span>
+              </div>
+              <h3>48kHz Opus Voice &amp; 60FPS Screen Share</h3>
+              <p>
+                Encrypted <code>ChaCha20-Poly1305</code> voice lounges with hardware-accelerated Win32 DXGI screen sharing,
+                dedicated Voice Isolation mode, per-peer volume, and call-safe updates.
+              </p>
+            </div>
           </article>
-          <article class="glass-card">
-            <div class="card-icon">🎙️</div>
-            <h3>Voice, Video &amp; 60FPS Screen Share</h3>
-            <p>Crisp low-latency Opus audio, multi-peer calls, push-to-talk, per-user volume controls, and smooth 60FPS screen sharing.</p>
+
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/feature-file-vault.png" data-zoom-alt="Zero-Channel File Drive and Sovereign Vault browser">
+              <img src="./assets/feature-file-vault.png" alt="Zero-Channel File Drive and Sovereign Vault" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">📁</span>
+                <span class="feature-tag mono">HTTP 206 • SHA-256 Dedup</span>
+              </div>
+              <h3>File Drive &amp; Sovereign Vault</h3>
+              <p>
+                Browse local drives, filter docs/media/code/encrypted vaults, and host direct P2P share links
+                with HTTP 206 partial streaming and strict directory-traversal protection.
+              </p>
+            </div>
           </article>
-          <article class="glass-card">
-            <div class="card-icon">☁️</div>
-            <h3>Encrypted `.zc_vault` Backup</h3>
-            <p>Back up your keys, servers, and contacts to your own Google Drive as an encrypted `.zc_vault` archive you alone can unlock.</p>
+
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/feature-cloud-gateway.png" data-zoom-alt="Zero-Channel Cloud Gateway with Google Drive 15 GB Sovereign Vault and AWS S3">
+              <img src="./assets/feature-cloud-gateway.png" alt="Zero-Channel Cloud Gateway for Google Drive and AWS S3 encrypted .zc_vault backups" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">☁️</span>
+                <span class="feature-tag mono">AES-256-GCM • .zc_vault</span>
+              </div>
+              <h3>Encrypted Cloud Gateway (Drive &amp; S3)</h3>
+              <p>
+                Shred and encrypt chats, keys, and servers client-side into immutable <code>.zc_vault</code> snapshots
+                on your own Google Drive (15 GB free) or AWS S3/R2 — cloud providers never see plaintext.
+              </p>
+            </div>
           </article>
-          <article class="glass-card">
-            <div class="card-icon">⚡</div>
-            <h3>Direct In-App Self-Updater</h3>
-            <p>Discord-style ~2s silent swap across Windows, macOS, and Linux — verified with Ed25519 signatures and SHA-256 checksums.</p>
+
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/feature-ipc-workspace.png" data-zoom-alt="Zero-Channel IPC Developer Workspace and Visual Terminal">
+              <img src="./assets/feature-ipc-workspace.png" alt="Zero-Channel IPC Developer Workspace with CLI bots and Visual Terminal" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">🤖</span>
+                <span class="feature-tag mono">JSON-RPC 2.0 • Two-Layer Auth</span>
+              </div>
+              <h3>IPC Developer Workspace &amp; Terminal</h3>
+              <p>
+                Run Python, Node, or native CLI bots over local Named Pipe / Unix Socket / WebSocket with
+                scoped permissions (<code>chat:read</code>, <code>call:control</code>) and a built-in Visual Terminal.
+              </p>
+            </div>
           </article>
-          <article class="glass-card">
-            <div class="card-icon">🤖</div>
-            <h3>IPC CLI Bot &amp; Visual Terminal</h3>
-            <p>Automate rooms and workflows with a built-in IPC socket/pipe server, visual command terminal, and bot integration hooks.</p>
+
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/feature-node-settings.png" data-zoom-alt="Zero-Channel Node Settings with Protected Youth Shield, Network Traffic, and DoS Defense">
+              <img src="./assets/feature-node-settings.png" alt="Zero-Channel Node Settings showing Audio DSP, Protected Youth Shield, DoS Defense, and Updates" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">🛡️</span>
+                <span class="feature-tag mono">Youth Shield • DoS Guard</span>
+              </div>
+              <h3>Telemetry, DDoS Guard &amp; Youth Shield</h3>
+              <p>
+                Live network &amp; latency graphs, <code>PlaneIsolation</code> DoS/DDoS defense, TOTP-guarded
+                Protected Youth Shield (stranger-media blur), and ~2s Ed25519 self-updates.
+              </p>
+            </div>
           </article>
-          <article class="glass-card">
-            <div class="card-icon">🌐</div>
-            <h3>Custom Cloud Tunnel Bridge</h3>
-            <p>Bypass strict NATs and CGNATs effortlessly using lightweight custom tunnel bridges you can deploy on your own infrastructure.</p>
+
+          <article class="glass-card feature-visual-card">
+            <div class="feature-visual-media" data-zoom-src="./assets/feature-friends-peers.png" data-zoom-alt="Zero-Channel Friends & Peers Hub with Direct P2P Handshake">
+              <img src="./assets/feature-friends-peers.png" alt="Zero-Channel Friends and Peers Hub with E2EE Mesh and direct P2P calling" loading="lazy" />
+              <span class="zoom-hint mono">Click to inspect ↗</span>
+            </div>
+            <div class="feature-visual-body">
+              <div class="feature-top">
+                <span class="feature-icon">👥</span>
+                <span class="feature-tag mono">Ed25519 • Blind Rendezvous</span>
+              </div>
+              <h3>Direct P2P Friends &amp; Peers Hub</h3>
+              <p>
+                Add friends offline via canonical <code>@handle#xxxx</code> identities, ping peer latency,
+                manage blocklists locally, and launch direct E2EE messages or calls with zero central servers.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="feature-grid feature-pillars">
+          <article class="glass-card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">⚡</span>
+              <span class="feature-tag mono">egui + wgpu + mimalloc</span>
+            </div>
+            <h3>Pure Rust Native Speed</h3>
+            <p>
+              Zero Chromium, zero CEF, zero WebView2. Built natively in Rust with <code>mimalloc</code> and
+              <code>wgpu</code> GPU rendering for instant cold starts.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🔐</span>
+              <span class="feature-tag mono">ZCLP v2 Enclave</span>
+            </div>
+            <h3>Zero-Knowledge Wire &amp; Disk</h3>
+            <p>
+              <code>Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s</code> wire sessions, PBKDF2 + AES-256-GCM disk
+              encryption, and a 4-pass DoD 5220.22-M shredder.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">🌐</span>
+              <span class="feature-tag mono">Zero Port Forwarding</span>
+            </div>
+            <h3>3-Tier Sovereign Ingress</h3>
+            <p>
+              Route seamlessly across strict CGNATs via Cloudflare Quick Tunnels, custom Railway Tunnel Bridges,
+              or direct LAN peers with zero router config.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- ═══════════════════════ SCREENSHOTS GALLERY ═══════════════════════ -->
+    <section id="screenshots" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">SEE IT IN ACTION</span>
+          <h2>Real Screenshots. Real App.</h2>
+          <p>No mockups, no Figma renders — live captures from Zero-Channel running natively on Windows.</p>
+        </div>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Screenshot Gallery">
+          <button type="button" class="gallery-tab active" data-gallery="mesh" role="tab" aria-selected="true">Mesh Chat</button>
+          <button type="button" class="gallery-tab" data-gallery="voice" role="tab" aria-selected="false">Voice Stage</button>
+          <button type="button" class="gallery-tab" data-gallery="files" role="tab" aria-selected="false">File Vault</button>
+          <button type="button" class="gallery-tab" data-gallery="cloud" role="tab" aria-selected="false">Cloud Gateway</button>
+          <button type="button" class="gallery-tab" data-gallery="bot" role="tab" aria-selected="false">IPC Workspace</button>
+          <button type="button" class="gallery-tab" data-gallery="friends" role="tab" aria-selected="false">Friends Hub</button>
+          <button type="button" class="gallery-tab" data-gallery="settings" role="tab" aria-selected="false">Security &amp; Settings</button>
+        </div>
+
+        <div class="gallery-panel" id="gallery-panel">
+          <div class="window-frame gallery-frame">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="window-title mono" id="gallery-caption">Sovereign Mesh — #general E2EE, Cloudflare Tunnel &amp; Utility Inspector</span>
+            </div>
+            <img
+              src="./assets/app-preview.png"
+              alt="Zero-Channel Sovereign Mesh chat interface showing encrypted channels, Cloudflare tunnel status, and Memory Guard telemetry"
+              class="app-screenshot"
+              id="gallery-img"
+              width="1440"
+              height="900"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ COMPARISON TABLE ═══════════════════════ -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">HEAD-TO-HEAD COMPARISON</span>
+          <h2>Zero-Channel vs. Discord vs. Slack vs. Signal</h2>
+          <p>See exactly where Zero-Channel wins — and where it's different.</p>
+        </div>
+
+        <div class="table-wrap glass-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-zc">Zero-Channel</th>
+                <th>Discord</th>
+                <th>Slack</th>
+                <th>Signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Central Server Required</td>
+                <td class="col-zc good">No (P2P + Local Disk)</td>
+                <td class="bad">Yes</td>
+                <td class="bad">Yes</td>
+                <td class="bad">Yes (Signal Servers)</td>
+              </tr>
+              <tr>
+                <td>E2EE DMs &amp; Group Channels</td>
+                <td class="col-zc good">All (Noise_IKpsk2)</td>
+                <td class="bad">None</td>
+                <td class="bad">None</td>
+                <td class="good">All (Signal Protocol)</td>
+              </tr>
+              <tr>
+                <td>E2EE Voice &amp; Video Calls</td>
+                <td class="col-zc good">All (ChaCha20-Poly1305)</td>
+                <td class="bad">No (server relayed)</td>
+                <td class="bad">No</td>
+                <td class="good">Yes</td>
+              </tr>
+              <tr>
+                <td>Runtime / UI Engine</td>
+                <td class="col-zc good">Pure Rust (egui + wgpu)</td>
+                <td class="warn">Electron (Chromium)</td>
+                <td class="warn">Electron (Chromium)</td>
+                <td class="muted-cell">Electron (Chromium)</td>
+              </tr>
+              <tr>
+                <td>Screen Share Quality</td>
+                <td class="col-zc good">60FPS DXGI Hardware</td>
+                <td class="muted-cell">30FPS (720p free)</td>
+                <td class="muted-cell">Variable</td>
+                <td class="bad">None</td>
+              </tr>
+              <tr>
+                <td>Server / Community Hosting</td>
+                <td class="col-zc good">Self-Hosted Mesh</td>
+                <td class="muted-cell">Discord Cloud Only</td>
+                <td class="muted-cell">Slack Cloud Only</td>
+                <td class="bad">Groups Only</td>
+              </tr>
+              <tr>
+                <td>Bot &amp; Automation Platform</td>
+                <td class="col-zc good">Local IPC + JSON-RPC</td>
+                <td class="muted-cell">Cloud Bot API</td>
+                <td class="muted-cell">Cloud Bot API</td>
+                <td class="bad">None</td>
+              </tr>
+              <tr>
+                <td>Built-In NAT Traversal</td>
+                <td class="col-zc good">Cloudflare / Railway / LAN</td>
+                <td class="muted-cell">Proprietary Relay</td>
+                <td class="muted-cell">Cloud Only</td>
+                <td class="muted-cell">Signal Relay</td>
+              </tr>
+              <tr>
+                <td>Encrypted Cloud Vault Backup</td>
+                <td class="col-zc good">.zc_vault (AES-256-GCM)</td>
+                <td class="bad">No</td>
+                <td class="bad">No</td>
+                <td class="muted-cell">Signal PIN Backup</td>
+              </tr>
+              <tr>
+                <td>Telemetry &amp; Ad Tracking</td>
+                <td class="col-zc good">Zero</td>
+                <td class="bad">Extensive</td>
+                <td class="bad">Enterprise Logging</td>
+                <td class="good">Minimal</td>
+              </tr>
+              <tr>
+                <td>Price</td>
+                <td class="col-zc good">Free &amp; Open Source</td>
+                <td class="muted-cell">Free + Nitro Upsell</td>
+                <td class="bad">Paid Plans</td>
+                <td class="good">Free &amp; Open Source</td>
+              </tr>
+              <tr>
+                <td>Account Required</td>
+                <td class="col-zc good">No (Ed25519 Keypair)</td>
+                <td class="bad">Email + Phone</td>
+                <td class="bad">Email</td>
+                <td class="bad">Phone Number</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ ARCHITECTURE ═══════════════════════ -->
     <section id="architecture" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>How Community Funding Keeps Discovery Online</h2>
-          <p>Zero-Channel runs peer-to-peer, with a tiny Cloudflare Worker + D1 registry that helps peers discover rooms and verify updates.</p>
+          <span class="eyebrow">UNDER THE HOOD</span>
+          <h2>Permanent Identity. Ephemeral Transport.</h2>
+          <p>Your Ed25519 keypair is forever. The tunnel URL rotates every session. The relay never sees your data.</p>
         </div>
-        <div class="arch-flow">
-          <div class="arch-step">
-            <span class="step-num">01</span>
-            <h4>You Sponsor on GitHub</h4>
-            <p>Pick a monthly or one-time tier via GitHub Sponsors. GitHub handles cards/UPI/payouts securely.</p>
+
+        <div class="arch-grid">
+          <div class="glass-card arch-card">
+            <span class="step-num mono">01 / IDENTITY</span>
+            <h3>Ed25519 Node Keypair</h3>
+            <p>Generated locally in <code>.node_identity</code>. Your handle (<code>@mr.v2k#bb24</code>) derives from your public key — impossible to spoof.</p>
           </div>
-          <div class="arch-arrow" aria-hidden="true">→</div>
-          <div class="arch-step">
-            <span class="step-num">02</span>
-            <h4>Signed Webhook Fires</h4>
-            <p>GitHub sends an HMAC-SHA256 signed <code>sponsorship</code> event straight to our Cloudflare Worker.</p>
+          <div class="glass-card arch-card">
+            <span class="step-num mono">02 / DISCOVERY</span>
+            <h3>HMAC-SHA256 Blind Rendezvous</h3>
+            <p>Offline friend-add and dynamic tunnel updates use blind cryptographic beacons on a tiny Cloudflare D1 resolver.</p>
           </div>
-          <div class="arch-arrow" aria-hidden="true">→</div>
-          <div class="arch-step">
-            <span class="step-num">03</span>
-            <h4>Auto-Saved to Cloudflare D1</h4>
-            <p>The Worker verifies the signature, updates D1, and your badge appears live below within seconds.</p>
+          <div class="glass-card arch-card">
+            <span class="step-num mono">03 / STORAGE</span>
+            <h3>Local-First Encrypted Persistence</h3>
+            <p>SHA-256 content-addressable attachments, HTTP 206 partial range streaming, path-traversal checks, and <code>.zc_vault</code> cloud backup.</p>
+          </div>
+          <div class="glass-card arch-card">
+            <span class="step-num mono">04 / UPDATES</span>
+            <h3>Direct ~2s Self-Swap</h3>
+            <p>Downloads <code>latest.json</code>, verifies Ed25519 + SHA-256, swaps the running binary cleanly across all 3 OSes without interrupting active calls.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ═══════════════════════ DOWNLOAD ═══════════════════════ -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CROSS-PLATFORM NATIVE BINARIES</span>
+          <h2>Install Once. Auto-Update Forever.</h2>
+          <p>Every release is built via GitHub Actions CI/CD and verified by SHA-256 + Ed25519 signatures.</p>
+        </div>
+
+        <div class="os-tabs" role="tablist" aria-label="Operating System Downloads">
+          <button type="button" class="os-tab active" data-os="windows" role="tab" aria-selected="true">Windows</button>
+          <button type="button" class="os-tab" data-os="macos" role="tab" aria-selected="false">macOS</button>
+          <button type="button" class="os-tab" data-os="linux" role="tab" aria-selected="false">Linux</button>
+        </div>
+
+        <div class="glass-card download-card" id="download-panel">
+          <div class="download-info">
+            <span class="mono download-arch" id="dl-arch">Windows 10/11 • x86_64 &amp; ARM64</span>
+            <h3 id="dl-title">Zero-Channel for Windows</h3>
+            <p id="dl-desc">
+              Per-user silent install into <code>%LOCALAPPDATA%\ZeroChannel\</code> with zero UAC prompts.
+              Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.
+            </p>
+            <div class="download-actions">
+              <a
+                href="https://github.com/karthikeyanV2K/ZC/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="dl-btn"
+              >Download Windows Release ↗</a>
+              <span class="mono dl-hint" id="dl-hint">Also available as .msi &amp; portable .zip</span>
+            </div>
+          </div>
+          <div class="download-terminal mono">
+            <div class="term-head">Direct Self-Update Flow</div>
+            <pre id="dl-code">1. Check latest.json (Ed25519 + SHA-256)
+2. Rename zero-channel.exe → .old
+3. Move new zero-channel.exe into place
+4. Launch new build &amp; clean .old</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ FAQ ═══════════════════════ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Got Questions?</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="glass-card faq-item" open>
+            <summary><h3>Is Zero-Channel really free and open source?</h3></summary>
+            <p>
+              Yes. 100% free under the <a href="https://github.com/karthikeyanV2K/ZC/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+              with a Sovereign Node EULA Rider. Full source code is on
+              <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">GitHub</a>.
+              No premium tiers, no Nitro, no upsells.
+            </p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary><h3>Do I need to create an account?</h3></summary>
+            <p>
+              No. When you first launch Zero-Channel, it generates an Ed25519 keypair locally. Your handle
+              (<code>@name#xxxx</code>) is derived from your public key. No email, no phone number, no central signup.
+            </p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary><h3>Can my ISP or a hacker read my messages?</h3></summary>
+            <p>
+              No. Every peer session negotiates <code>Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s</code>.
+              Messages are encrypted <em>end-to-end</em> before they leave your device. Even the Cloudflare
+              tunnel relay sees only encrypted blobs.
+            </p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary><h3>How does it work without servers?</h3></summary>
+            <p>
+              Each Zero-Channel instance is a sovereign node. Your machine hosts your own server.
+              Peers connect directly (LAN or internet) through Cloudflare Quick Tunnels or custom Railway
+              Tunnel Bridges — no port forwarding needed. A tiny Cloudflare D1 resolver helps peers find
+              each other's current tunnel URL using blind HMAC-SHA256 beacons.
+            </p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary><h3>Can I migrate from Discord?</h3></summary>
+            <p>
+              Yes! Create a Zero-Channel server (mesh) in one click, invite friends with a QR code or link,
+              and you'll have text channels, voice lounges, file sharing, and bots — all encrypted.
+              The UI is familiar and instant to learn if you've used Discord.
+            </p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary><h3>What about mobile?</h3></summary>
+            <p>
+              Zero-Channel is currently desktop-focused (Windows, macOS, Linux). Mobile apps are on the roadmap.
+              In the meantime, the web share/file access portal works on any browser.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ SPONSOR ═══════════════════════ -->
     <section id="sponsor" class="section">
       <div class="container">
         <div class="sponsor-panel glass-card">
           <div class="sponsor-top">
             <div>
-              <span class="eyebrow">CLOUDFLARE D1 MAINTENANCE FUND</span>
-              <h2>Keep the Relay &amp; D1 Alive</h2>
+              <span class="eyebrow sponsor-eyebrow">CLOUDFLARE D1 MAINTENANCE FUND</span>
+              <h2>Keep Blind Discovery &amp; D1 Online</h2>
               <p class="sponsor-desc">
-                Cloudflare Workers Paid + D1 costs <strong>$5/month</strong>. Every dollar goes directly toward keeping
-                Zero-Channel's discovery relay, update manifest CDN, and D1 database online 24/7 with zero ads or tracking.
+                Zero-Channel has no ads, no investors, and no paid tiers. A tiny Cloudflare Worker + D1
+                database (<strong>$5/month</strong>) handles blind peer discovery and update manifests.
+                Sponsor via GitHub — our Worker verifies the webhook signature and lists you live below.
               </p>
             </div>
             <div class="sponsor-cta-box">
               <a
-                href="https://github.com/sponsors/karthikeyanV2K"
+                href="https://github.com/sponsors/karthikeyanV2K?frequency=one-time&amp;sponsor=karthikeyanV2K"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-sponsor"
               >
                 ♥ Sponsor on GitHub
               </a>
-              <span class="cta-note">Verified automatically via GitHub Webhook → D1</span>
+              <span class="cta-note mono">GitHub Webhook → HMAC-SHA256 → D1</span>
             </div>
           </div>
 
@@ -211,21 +835,95 @@
     </section>
   </main>
 
+  <!-- ═══════════════════════ CLOSING CTA ═══════════════════════ -->
+  <section class="closing-cta">
+    <div class="container">
+      <div class="glass-card closing-box">
+        <span class="eyebrow">ZERO LOGS • ZERO ADS • ZERO TRACKING</span>
+        <h2>Take Back Your Signal.</h2>
+        <p>Install Zero-Channel in seconds, generate your local Ed25519 identity, and invite your crew directly.</p>
+        <div class="closing-actions">
+          <a href="#download" class="btn btn-primary btn-lg" id="closing-dl-btn">⬇ Download Zero-Channel Free</a>
+          <a href="#sponsor" class="btn btn-secondary">♥ Support $5/mo D1 Relay</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>Zero-Channel • Built by <a href="https://github.com/karthikeyanV2K" target="_blank" rel="noopener noreferrer">@karthikeyanV2K</a></span>
-      <div class="footer-links">
-        <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">App Repo</a>
-        <a href="https://github.com/karthikeyanV2K/ZC-Web" target="_blank" rel="noopener noreferrer">Web Repo</a>
-        <a href="https://github.com/sponsors/karthikeyanV2K" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./assets/logo.png" alt="Zero-Channel" width="32" height="32" />
+          <div>
+            <strong>Zero-Channel</strong>
+            <p>Sovereign P2P Encrypted Communication</p>
+          </div>
+        </div>
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#download">Download</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#compare">Compare</a>
+          </div>
+          <div class="footer-col">
+            <h4>Developers</h4>
+            <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a href="https://github.com/karthikeyanV2K/ZC/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+            <a href="https://github.com/karthikeyanV2K/ZC/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+            <a href="https://github.com/karthikeyanV2K/ZC/issues" target="_blank" rel="noopener noreferrer">Report Bug</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="./privacy.html">Privacy Policy</a>
+            <a href="./terms.html">Terms of Use</a>
+            <a href="https://github.com/karthikeyanV2K/ZC/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+          </div>
+          <div class="footer-col">
+            <h4>Community</h4>
+            <a href="https://github.com/sponsors/karthikeyanV2K?frequency=one-time&amp;sponsor=karthikeyanV2K" target="_blank" rel="noopener noreferrer">Sponsor</a>
+            <a href="https://github.com/karthikeyanV2K/ZC/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+            <a href="https://github.com/karthikeyanV2K" target="_blank" rel="noopener noreferrer">@karthikeyanV2K</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Zero-Channel Sovereign Mesh Contributors. MIT License.</span>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Optional: set window.ZC_SPONSOR_API = "https://zc-web-sponsors.<your-subdomain>.workers.dev" if hosting static files separately from the Worker -->
-  <script>
-    window.ZC_SPONSOR_API = window.ZC_SPONSOR_API || "";
-  </script>
+  <!-- Command Palette (Ctrl+K / ⌘K) -->
+  <div class="cmdk" id="cmdk-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Command Palette">
+    <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+    <div class="cmdk-panel glass-card">
+      <div class="cmdk-header">
+        <span class="mono cmdk-prefix">&gt;</span>
+        <input type="text" id="cmdk-input" class="cmdk-input mono" placeholder="Jump to section, module, or OS download..." autocomplete="off" />
+        <button type="button" class="cmdk-esc mono" id="cmdk-close">ESC</button>
+      </div>
+      <ul class="cmdk-list" id="cmdk-list"></ul>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot Preview">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+      <img src="" alt="" id="lightbox-img" />
+      <p class="lightbox-caption mono" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>window.ZC_SPONSOR_API = window.ZC_SPONSOR_API || "";</script>
   <script src="./app.js"></script>
 </body>
 </html>

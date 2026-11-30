@@ -1,7 +1,9 @@
 (() => {
+  "use strict";
   const apiBase = (window.ZC_SPONSOR_API || "").replace(/\/+$/, "");
   const endpoint = `${apiBase}/api/sponsors`;
 
+  /* ── DOM refs ── */
   const goalLabel = document.getElementById("goal-label");
   const goalPercent = document.getElementById("goal-percent");
   const goalFill = document.getElementById("goal-fill");
@@ -11,17 +13,166 @@
   const sponsorsGrid = document.getElementById("sponsors-grid");
   const refreshBtn = document.getElementById("refresh-sponsors-btn");
 
+  /* ── OS Download Tabs ── */
+  const OS_DATA = {
+    windows: {
+      arch: "Windows 10/11 • x86_64 & ARM64",
+      title: "Zero-Channel for Windows",
+      desc: "Per-user silent install into %LOCALAPPDATA%\\ZeroChannel\\ with zero UAC prompts. Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.",
+      btn: "Download Windows Release ↗",
+      hint: "Also available as .msi & portable .zip",
+      code:
+        "1. Check latest.json (Ed25519 + SHA-256)\n" +
+        "2. Rename zero-channel.exe → .old\n" +
+        "3. Move new zero-channel.exe into place\n" +
+        "4. Launch new build & clean .old"
+    },
+    macos: {
+      arch: "macOS • Apple Silicon (arm64) & Intel (x86_64)",
+      title: "Zero-Channel for macOS",
+      desc: "Native .app bundle with Metal-accelerated egui rendering and CoreAudio 48kHz Opus voice. Preserves bundle code-signing during ~2s Direct Self-Updates.",
+      btn: "Download macOS Release ↗",
+      hint: "Universal / arm64 & x86_64 .app archive",
+      code:
+        "1. Verify Zero-Channel.app.new signature\n" +
+        "2. Swap Zero-Channel.app → .old\n" +
+        "3. Move .new → Zero-Channel.app\n" +
+        "4. Run open -n Zero-Channel.app & exit"
+    },
+    linux: {
+      arch: "Linux • x86_64 AppImage & Binary",
+      title: "Zero-Channel for Linux",
+      desc: "Lightweight native binary with Wayland/X11 egui rendering and ALSA/PipeWire audio. Atomic inode replacement updates the binary in place with zero downtime.",
+      btn: "Download Linux Release ↗",
+      hint: "AppImage & static-friendly tar.gz",
+      code:
+        "1. Verify Ed25519 signature + SHA-256\n" +
+        "2. chmod +x zero-channel.new\n" +
+        "3. Atomic rename(new_bin, current_exe)\n" +
+        "4. Spawn updated binary & exit"
+    }
+  };
+
+  function setupOsTabs() {
+    const tabs = document.querySelectorAll(".os-tab");
+    const dlArch = document.getElementById("dl-arch");
+    const dlTitle = document.getElementById("dl-title");
+    const dlDesc = document.getElementById("dl-desc");
+    const dlBtn = document.getElementById("dl-btn");
+    const dlHint = document.getElementById("dl-hint");
+    const dlCode = document.getElementById("dl-code");
+    if (!tabs.length || !dlArch) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-os");
+        const cfg = OS_DATA[key];
+        if (!cfg) return;
+        tabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        dlArch.textContent = cfg.arch;
+        dlTitle.textContent = cfg.title;
+        dlDesc.textContent = cfg.desc;
+        dlBtn.textContent = cfg.btn;
+        dlHint.textContent = cfg.hint;
+        dlCode.textContent = cfg.code;
+      });
+    });
+  }
+
+  /* ── Screenshot Gallery Tabs ── */
+  const GALLERY_DATA = {
+    mesh: {
+      src: "./assets/app-preview.png",
+      alt: "Zero-Channel Sovereign Mesh chat interface showing encrypted channels, Cloudflare tunnel status, and Memory Guard telemetry",
+      caption: "Sovereign Mesh — #general E2EE, Cloudflare Tunnel & Utility Inspector"
+    },
+    voice: {
+      src: "./assets/screenshot-voice.png",
+      alt: "Zero-Channel Voice Stage with 48kHz Opus E2EE, cpal WASAPI, voice isolation, Share Screen, server members, and RAM 366.8 MB Memory Guard",
+      caption: "Voice Lounge — 48kHz Opus E2EE, DXGI Share Screen, Voice Isolation, Memory Guard"
+    },
+    files: {
+      src: "./assets/feature-file-vault.png",
+      alt: "Zero-Channel File Drive and Sovereign Vault browser with local drives, filters, and encrypted vault",
+      caption: "File Drive & Sovereign Vault — Local & Shared Drives, HTTP 206 Streaming"
+    },
+    cloud: {
+      src: "./assets/feature-cloud-gateway.png",
+      alt: "Zero-Channel Cloud Gateway with Google Drive 15 GB Sovereign Vault, AWS S3, and encrypted .zc_vault snapshots",
+      caption: "Cloud Gateway — AES-256-GCM Client-Side Sharding for Google Drive & S3"
+    },
+    bot: {
+      src: "./assets/feature-ipc-workspace.png",
+      alt: "Zero-Channel IPC Developer Workspace showing IPC Host Port, Active Extensions, Two-Layer access model, Registered CLI Bots, and Visual Terminal",
+      caption: "IPC Developer Workspace — JSON-RPC 2.0 Guard, Visual Terminal, Scoped Permissions"
+    },
+    friends: {
+      src: "./assets/feature-friends-peers.png",
+      alt: "Zero-Channel Friends and Peers Hub with E2EE Mesh, direct P2P calling, ping, and peer management",
+      caption: "Friends & Peers Hub — Direct P2P Handshake Verified & Blind Rendezvous"
+    },
+    settings: {
+      src: "./assets/feature-node-settings.png",
+      alt: "Zero-Channel Node Settings with Audio DSP Mode, Protected Youth Shield, Network Traffic, DoS/DDoS Defense, and Updates",
+      caption: "Node Settings — Protected Youth Shield, Live Traffic Telemetry & DoS Defense"
+    }
+  };
+
+  function setupGalleryTabs() {
+    const tabs = document.querySelectorAll(".gallery-tab");
+    const img = document.getElementById("gallery-img");
+    const caption = document.getElementById("gallery-caption");
+    if (!tabs.length || !img || !caption) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-gallery");
+        const cfg = GALLERY_DATA[key];
+        if (!cfg) return;
+        tabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        img.src = cfg.src;
+        img.alt = cfg.alt;
+        caption.textContent = cfg.caption;
+      });
+    });
+  }
+
+  /* ── Mobile Nav Toggle ── */
+  function setupNavToggle() {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.querySelector(".nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+    // Close on nav link click
+    nav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => nav.classList.remove("open"));
+    });
+  }
+
+  /* ── Sponsor API ── */
   function formatUsd(cents) {
     const num = Number(cents) || 0;
     return `$${(num / 100).toFixed(num % 100 === 0 ? 0 : 2)}`;
   }
 
   function setStatus(text, tone) {
+    if (!apiStatusLabel) return;
     apiStatusLabel.textContent = text;
     apiStatusLabel.className = `mono status-pill ${tone || ""}`.trim();
   }
 
   function renderSponsors(sponsors) {
+    if (!sponsorsGrid) return;
     sponsorsGrid.replaceChildren();
 
     if (!Array.isArray(sponsors) || sponsors.length === 0) {
@@ -47,8 +198,7 @@
       } else {
         const fallback = document.createElement("div");
         fallback.className = "sponsor-avatar";
-        const initial = (s.display_name || "S").trim().charAt(0).toUpperCase();
-        fallback.textContent = initial || "S";
+        fallback.textContent = (s.display_name || "S").trim().charAt(0).toUpperCase() || "S";
         card.appendChild(fallback);
       }
 
@@ -74,26 +224,25 @@
   }
 
   async function loadSponsors() {
+    if (!goalLabel) return;
     setStatus("Syncing D1…", "");
     try {
       const res = await fetch(endpoint, { headers: { Accept: "application/json" } });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const goalCents = Number(data.monthly_goal_cents) || 500;
       const fundedCents = Number(data.monthly_funded_cents) || 0;
       const pct = Math.min(100, Math.round((fundedCents / goalCents) * 100));
       const count = Number(data.sponsor_count) || 0;
 
-      goalLabel.textContent = `${formatUsd(fundedCents)} / ${formatUsd(goalCents)} monthly Cloudflare D1 goal`;
+      goalLabel.textContent = `${formatUsd(fundedCents)} / ${formatUsd(goalCents)} monthly D1 goal`;
       goalPercent.textContent = `${pct}%`;
       goalFill.style.width = `${pct}%`;
       goalProgressbar.setAttribute("aria-valuenow", String(pct));
       sponsorCountLabel.textContent = `${count} active ${count === 1 ? "sponsor" : "sponsors"}`;
       setStatus("Live from Cloudflare D1", "ok");
       renderSponsors(data.sponsors || []);
-    } catch (err) {
+    } catch (_err) {
       goalLabel.textContent = "$0 / $5 monthly Cloudflare D1 goal";
       goalPercent.textContent = "0%";
       goalFill.style.width = "0%";
@@ -101,18 +250,223 @@
       sponsorCountLabel.textContent = "Worker not connected yet";
       setStatus("Awaiting Worker deploy", "warn");
 
-      sponsorsGrid.replaceChildren();
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.textContent =
-        "Deploy the Cloudflare Worker + D1 (see README.md) to show live verified GitHub Sponsors here.";
-      sponsorsGrid.appendChild(empty);
+      if (sponsorsGrid) {
+        sponsorsGrid.replaceChildren();
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          "Deploy the Cloudflare Worker + D1 (see README) to show live verified GitHub Sponsors here.";
+        sponsorsGrid.appendChild(empty);
+      }
     }
   }
 
-  if (refreshBtn) {
-    refreshBtn.addEventListener("click", loadSponsors);
+  /* ── Screenshot Lightbox ── */
+  function setupLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const backdrop = document.getElementById("lightbox-backdrop");
+    const closeBtn = document.getElementById("lightbox-close");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCaption = document.getElementById("lightbox-caption");
+    if (!lightbox || !lbImg || !lbCaption) return;
+
+    function open(src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || "Zero-Channel Screenshot";
+      lbCaption.textContent = alt || "";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function close() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lbImg.src = "";
+    }
+
+    document.querySelectorAll("[data-zoom-src]").forEach((el) => {
+      el.addEventListener("click", () => {
+        open(el.getAttribute("data-zoom-src"), el.getAttribute("data-zoom-alt"));
+      });
+    });
+
+    if (backdrop) backdrop.addEventListener("click", close);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        close();
+      }
+    });
   }
 
+  /* ── OS Auto-Detection ── */
+  function detectOs() {
+    const ua = (navigator.userAgent || "").toLowerCase();
+    const plat = (navigator.platform || "").toLowerCase();
+    if (plat.includes("mac") || ua.includes("mac os")) return "macos";
+    if (plat.includes("linux") || ua.includes("linux")) return "linux";
+    return "windows";
+  }
+
+  function applyOsAutoDetect() {
+    const os = detectOs();
+    const labels = {
+      windows: "⬇ Download Free for Windows (x64 / ARM64)",
+      macos: "⬇ Download Free for macOS (Apple Silicon / Intel)",
+      linux: "⬇ Download Free for Linux (AppImage / Binary)"
+    };
+    const heroBtn = document.getElementById("hero-dl-btn");
+    const closingBtn = document.getElementById("closing-dl-btn");
+    if (heroBtn) heroBtn.textContent = labels[os];
+    if (closingBtn) closingBtn.textContent = labels[os];
+
+    const matchingTab = document.querySelector(`.os-tab[data-os="${os}"]`);
+    if (matchingTab) matchingTab.click();
+  }
+
+  /* ── Interactive Sovereign Proof Lab ── */
+  function setupProofLab() {
+    const aliasInput = document.getElementById("alias-input");
+    const handleOutput = document.getElementById("handle-output");
+    const pubkeyPreview = document.getElementById("pubkey-preview");
+
+    async function deriveHandle() {
+      if (!aliasInput || !handleOutput || !pubkeyPreview) return;
+      const raw = (aliasInput.value || "node").trim().replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 18) || "node";
+      try {
+        const enc = new TextEncoder().encode(`zc-ed25519:${raw.toLowerCase()}`);
+        const buf = await crypto.subtle.digest("SHA-256", enc);
+        const bytes = Array.from(new Uint8Array(buf));
+        const hex = bytes.map((b) => b.toString(16).padStart(2, "0")).join("");
+        handleOutput.textContent = `@${raw}#${hex.slice(0, 4)}`;
+        pubkeyPreview.textContent = `ed25519: ${hex.slice(0, 12)}...${hex.slice(-6)} (local custody only)`;
+      } catch (_err) {
+        handleOutput.textContent = `@${raw}#bb24`;
+      }
+    }
+
+    if (aliasInput) {
+      aliasInput.addEventListener("input", deriveHandle);
+      deriveHandle();
+    }
+
+    const wireBtns = document.querySelectorAll(".wire-btn");
+    const wirePayload = document.getElementById("wire-payload");
+    const meshPacket = document.getElementById("mesh-packet");
+    const meshRelaySub = document.getElementById("mesh-relay-sub");
+
+    const WIRE_MODES = {
+      relay: {
+        packet: "Noise_IKpsk2 + ChaCha20",
+        relaySub: "Blind Beacon Only",
+        payload: '{ "beacon": "hmac_sha256(9a4f...c812)", "cipher": "0x7e2b91... (unreadable)" }'
+      },
+      peer: {
+        packet: "Decrypted Locally",
+        relaySub: "Zero Plaintext Access",
+        payload: '{ "from": "@mr.v2k#bb24", "voice": "48kHz Opus", "msg": "Ready for deploy." }'
+      }
+    };
+
+    wireBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-wire");
+        const cfg = WIRE_MODES[mode];
+        if (!cfg || !wirePayload || !meshPacket || !meshRelaySub) return;
+        wireBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        meshPacket.textContent = cfg.packet;
+        meshRelaySub.textContent = cfg.relaySub;
+        wirePayload.textContent = cfg.payload;
+      });
+    });
+  }
+
+  /* ── Command Palette (Ctrl+K / Cmd+K) ── */
+  function setupCommandPalette() {
+    const modal = document.getElementById("cmdk-modal");
+    const trigger = document.getElementById("cmdk-trigger");
+    const backdrop = document.getElementById("cmdk-backdrop");
+    const closeBtn = document.getElementById("cmdk-close");
+    const input = document.getElementById("cmdk-input");
+    const list = document.getElementById("cmdk-list");
+    if (!modal || !input || !list) return;
+
+    const COMMANDS = [
+      { label: "Sovereign Standard & Proof Lab", tag: "#sovereignty", href: "#sovereignty" },
+      { label: "Features & Modules", tag: "#features", href: "#features" },
+      { label: "Interactive Screenshot Showcase", tag: "#screenshots", href: "#screenshots" },
+      { label: "Head-to-Head Matrix", tag: "#compare", href: "#compare" },
+      { label: "Download Zero-Channel", tag: "#download", href: "#download" },
+      { label: "Sponsor $5/mo Cloudflare D1", tag: "#sponsor", href: "#sponsor" },
+      { label: "Privacy Policy", tag: "Legal", href: "./privacy.html" },
+      { label: "Terms of Use", tag: "Legal", href: "./terms.html" },
+      { label: "GitHub Releases", tag: "External", href: "https://github.com/karthikeyanV2K/ZC/releases", external: true }
+    ];
+
+    function render(filter) {
+      const q = (filter || "").toLowerCase().trim();
+      list.replaceChildren();
+      const matches = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+      for (const item of matches) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cmdk-item";
+        const lbl = document.createElement("span");
+        lbl.textContent = item.label;
+        const tag = document.createElement("span");
+        tag.className = "cmdk-tag mono";
+        tag.textContent = item.tag;
+        btn.appendChild(lbl);
+        btn.appendChild(tag);
+        btn.addEventListener("click", () => {
+          close();
+          if (item.external) {
+            window.open(item.href, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.href = item.href;
+          }
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      }
+    }
+
+    function open() {
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      input.value = "";
+      render("");
+      input.focus();
+    }
+
+    function close() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    if (trigger) trigger.addEventListener("click", open);
+    if (backdrop) backdrop.addEventListener("click", close);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    input.addEventListener("input", () => render(input.value));
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        modal.classList.contains("open") ? close() : open();
+      } else if (e.key === "Escape" && modal.classList.contains("open")) {
+        close();
+      }
+    });
+  }
+
+  /* ── Init ── */
+  setupOsTabs();
+  applyOsAutoDetect();
+  setupGalleryTabs();
+  setupNavToggle();
+  setupLightbox();
+  setupProofLab();
+  setupCommandPalette();
+  if (refreshBtn) refreshBtn.addEventListener("click", loadSponsors);
   loadSponsors();
 })();
