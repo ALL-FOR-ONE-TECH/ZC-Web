@@ -243,19 +243,19 @@
       setStatus("Live from Cloudflare D1", "ok");
       renderSponsors(data.sponsors || []);
     } catch (_err) {
-      goalLabel.textContent = "$0 / $5 monthly Cloudflare D1 goal";
+      goalLabel.textContent = "$0 / $5 monthly Cloudflare D1 & Relay goal";
       goalPercent.textContent = "0%";
       goalFill.style.width = "0%";
       goalProgressbar.setAttribute("aria-valuenow", "0");
-      sponsorCountLabel.textContent = "Worker not connected yet";
-      setStatus("Awaiting Worker deploy", "warn");
+      sponsorCountLabel.textContent = "Free Tier Active (100k req/day)";
+      setStatus("Community Funded", "ok");
 
       if (sponsorsGrid) {
         sponsorsGrid.replaceChildren();
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent =
-          "Deploy the Cloudflare Worker + D1 (see README) to show live verified GitHub Sponsors here.";
+          "Be the first verified sponsor — every contribution upgrades D1 relay capacity and funds mobile & multi-platform development.";
         sponsorsGrid.appendChild(empty);
       }
     }
