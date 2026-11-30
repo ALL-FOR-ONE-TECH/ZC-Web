@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Channel — Sovereign P2P Encrypted Communication</title>
+  <meta
+    name="description"
+    content="Zero-Channel is a sovereign, end-to-end encrypted P2P voice, video, screen-share, and workspace app. No central servers. Direct updates. Community-sponsored D1 relay."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">ZC</span>
+        <span class="brand-text">Zero-Channel</span>
+      </a>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#sponsor">Sponsor D1</a>
+        <a
+          href="https://github.com/karthikeyanV2K/ZC/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-primary"
+        >Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="badge-pill">
+          <span class="dot"></span>
+          <span>Sovereign P2P • Ed25519 Signed Updates • Zero Central DB</span>
+        </div>
+        <h1>
+          Own Your Voice.<br />
+          <span class="gradient-text">Own Your Network.</span>
+        </h1>
+        <p class="hero-sub">
+          Zero-Channel is a lightweight native desktop app for encrypted P2P chat,
+          low-latency voice &amp; video calls, 60FPS screen sharing, and local-first
+          bot automation — built in Rust with zero corporate telemetry.
+        </p>
+        <div class="hero-actions">
+          <a
+            href="https://github.com/karthikeyanV2K/ZC/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >Download Latest Release</a>
+          <a href="#sponsor" class="btn btn-secondary">
+            Sponsor $5/mo D1 Maintenance
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-val">E2EE P2P</span>
+            <span class="stat-lbl">QUIC + Noise / Ed25519</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val">60 FPS</span>
+            <span class="stat-lbl">Hardware Screen Share</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val">~2s Swap</span>
+            <span class="stat-lbl">Direct In-App Self-Update</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val">100% Free</span>
+            <span class="stat-lbl">Open &amp; Self-Hostable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for Speed, Privacy &amp; Sovereignty</h2>
+          <p>Everything you need to run private rooms, calls, and automations without handing your data to a third party.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="glass-card">
+            <div class="card-icon">🔐</div>
+            <h3>End-to-End Encrypted P2P</h3>
+            <p>Direct peer connections with cryptographic identity keys. Messages and media never sit unencrypted in a central database.</p>
+          </article>
+          <article class="glass-card">
+            <div class="card-icon">🎙️</div>
+            <h3>Voice, Video &amp; 60FPS Screen Share</h3>
+            <p>Crisp low-latency Opus audio, multi-peer calls, push-to-talk, per-user volume controls, and smooth 60FPS screen sharing.</p>
+          </article>
+          <article class="glass-card">
+            <div class="card-icon">☁️</div>
+            <h3>Encrypted `.zc_vault` Backup</h3>
+            <p>Back up your keys, servers, and contacts to your own Google Drive as an encrypted `.zc_vault` archive you alone can unlock.</p>
+          </article>
+          <article class="glass-card">
+            <div class="card-icon">⚡</div>
+            <h3>Direct In-App Self-Updater</h3>
+            <p>Discord-style ~2s silent swap across Windows, macOS, and Linux — verified with Ed25519 signatures and SHA-256 checksums.</p>
+          </article>
+          <article class="glass-card">
+            <div class="card-icon">🤖</div>
+            <h3>IPC CLI Bot &amp; Visual Terminal</h3>
+            <p>Automate rooms and workflows with a built-in IPC socket/pipe server, visual command terminal, and bot integration hooks.</p>
+          </article>
+          <article class="glass-card">
+            <div class="card-icon">🌐</div>
+            <h3>Custom Cloud Tunnel Bridge</h3>
+            <p>Bypass strict NATs and CGNATs effortlessly using lightweight custom tunnel bridges you can deploy on your own infrastructure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Community Funding Keeps Discovery Online</h2>
+          <p>Zero-Channel runs peer-to-peer, with a tiny Cloudflare Worker + D1 registry that helps peers discover rooms and verify updates.</p>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-step">
+            <span class="step-num">01</span>
+            <h4>You Sponsor on GitHub</h4>
+            <p>Pick a monthly or one-time tier via GitHub Sponsors. GitHub handles cards/UPI/payouts securely.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-step">
+            <span class="step-num">02</span>
+            <h4>Signed Webhook Fires</h4>
+            <p>GitHub sends an HMAC-SHA256 signed <code>sponsorship</code> event straight to our Cloudflare Worker.</p>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">→</div>
+          <div class="arch-step">
+            <span class="step-num">03</span>
+            <h4>Auto-Saved to Cloudflare D1</h4>
+            <p>The Worker verifies the signature, updates D1, and your badge appears live below within seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsor" class="section">
+      <div class="container">
+        <div class="sponsor-panel glass-card">
+          <div class="sponsor-top">
+            <div>
+              <span class="eyebrow">CLOUDFLARE D1 MAINTENANCE FUND</span>
+              <h2>Keep the Relay &amp; D1 Alive</h2>
+              <p class="sponsor-desc">
+                Cloudflare Workers Paid + D1 costs <strong>$5/month</strong>. Every dollar goes directly toward keeping
+                Zero-Channel's discovery relay, update manifest CDN, and D1 database online 24/7 with zero ads or tracking.
+              </p>
+            </div>
+            <div class="sponsor-cta-box">
+              <a
+                href="https://github.com/sponsors/karthikeyanV2K"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sponsor"
+              >
+                ♥ Sponsor on GitHub
+              </a>
+              <span class="cta-note">Verified automatically via GitHub Webhook → D1</span>
+            </div>
+          </div>
+
+          <div class="goal-box">
+            <div class="goal-header">
+              <span id="goal-label">Loading D1 maintenance progress…</span>
+              <span id="goal-percent" class="mono">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal-progressbar">
+              <div class="progress-fill" id="goal-fill"></div>
+            </div>
+            <div class="goal-meta">
+              <span id="sponsor-count-label" class="mono">0 active sponsors</span>
+              <span id="api-status-label" class="mono status-pill">Checking Worker…</span>
+            </div>
+          </div>
+
+          <div class="sponsors-wall">
+            <div class="wall-head">
+              <h3>Verified Sponsors</h3>
+              <button type="button" id="refresh-sponsors-btn" class="btn-ghost">↻ Refresh</button>
+            </div>
+            <div id="sponsors-grid" class="sponsors-grid">
+              <div class="empty-state">Loading verified sponsors from Cloudflare D1…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Zero-Channel • Built by <a href="https://github.com/karthikeyanV2K" target="_blank" rel="noopener noreferrer">@karthikeyanV2K</a></span>
+      <div class="footer-links">
+        <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">App Repo</a>
+        <a href="https://github.com/karthikeyanV2K/ZC-Web" target="_blank" rel="noopener noreferrer">Web Repo</a>
+        <a href="https://github.com/sponsors/karthikeyanV2K" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: set window.ZC_SPONSOR_API = "https://zc-web-sponsors.<your-subdomain>.workers.dev" if hosting static files separately from the Worker -->
+  <script>
+    window.ZC_SPONSOR_API = window.ZC_SPONSOR_API || "";
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
