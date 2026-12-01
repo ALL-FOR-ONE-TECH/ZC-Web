@@ -1,0 +1,12 @@
+name = "zc-web-sponsors"
+main = "worker/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+MONTHLY_GOAL_CENTS = "500"
+ALLOWED_ORIGIN = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zc-sponsors-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

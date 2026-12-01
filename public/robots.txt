@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karthikeyanv2k.github.io/ZC-Web/sitemap.xml
