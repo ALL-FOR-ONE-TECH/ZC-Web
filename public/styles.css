@@ -656,6 +656,18 @@ h1 {
   color: var(--muted);
 }
 
+.dl-hint a {
+  color: var(--emerald);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 230, 138, 0.3);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.dl-hint a:hover {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
 .download-terminal {
   background: #06090d;
   border: 1px solid var(--border);

@@ -14,13 +14,23 @@
   const refreshBtn = document.getElementById("refresh-sponsors-btn");
 
   /* ── OS Download Tabs ── */
+  const RELEASE_BASE = "https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download";
+  const RELEASES_PAGE = "https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases";
+
   const OS_DATA = {
     windows: {
       arch: "Windows 10/11 • x86_64 & ARM64",
       title: "Zero-Channel for Windows",
       desc: "Per-user silent install into %LOCALAPPDATA%\\ZeroChannel\\ with zero UAC prompts. Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.",
-      btn: "Download Windows Release ↗",
-      hint: "Also available as .msi & portable .zip",
+      btn: "⬇ Download ZeroChannelSetup.exe",
+      url: `${RELEASE_BASE}/ZeroChannelSetup.exe`,
+      links: [
+        { label: ".msi Installer", url: `${RELEASE_BASE}/ZeroChannel-v2.0.3.msi` },
+        { label: "Portable x64 .exe", url: `${RELEASE_BASE}/zero-channel-windows-x86_64.exe` },
+        { label: "ARM64 .exe", url: `${RELEASE_BASE}/zero-channel-windows-arm64.exe` },
+        { label: "ARM64 .zip", url: `${RELEASE_BASE}/zero-channel-windows-arm64.zip` },
+        { label: "All Releases ↗", url: RELEASES_PAGE, external: true }
+      ],
       code:
         "1. Check latest.json (Ed25519 + SHA-256)\n" +
         "2. Rename zero-channel.exe → .old\n" +
@@ -31,8 +41,12 @@
       arch: "macOS • Apple Silicon (arm64) & Intel (x86_64)",
       title: "Zero-Channel for macOS",
       desc: "Native .app bundle with Metal-accelerated egui rendering and CoreAudio 48kHz Opus voice. Preserves bundle code-signing during ~2s Direct Self-Updates.",
-      btn: "Download macOS Release ↗",
-      hint: "Universal / arm64 & x86_64 .app archive",
+      btn: "⬇ Download macOS (.app .zip)",
+      url: `${RELEASE_BASE}/zero-channel-macos-universal.zip`,
+      links: [
+        { label: "Universal Binary", url: `${RELEASE_BASE}/zero-channel-macos-universal` },
+        { label: "All Releases ↗", url: RELEASES_PAGE, external: true }
+      ],
       code:
         "1. Verify Zero-Channel.app.new signature\n" +
         "2. Swap Zero-Channel.app → .old\n" +
@@ -43,8 +57,12 @@
       arch: "Linux • x86_64 AppImage & Binary",
       title: "Zero-Channel for Linux",
       desc: "Lightweight native binary with Wayland/X11 egui rendering and ALSA/PipeWire audio. Atomic inode replacement updates the binary in place with zero downtime.",
-      btn: "Download Linux Release ↗",
-      hint: "AppImage & static-friendly tar.gz",
+      btn: "⬇ Download Linux (.tar.gz)",
+      url: `${RELEASE_BASE}/zero-channel-linux-x86_64.tar.gz`,
+      links: [
+        { label: "Raw ELF Binary", url: `${RELEASE_BASE}/zero-channel-linux-x86_64` },
+        { label: "All Releases ↗", url: RELEASES_PAGE, external: true }
+      ],
       code:
         "1. Verify Ed25519 signature + SHA-256\n" +
         "2. chmod +x zero-channel.new\n" +
@@ -52,6 +70,24 @@
         "4. Spawn updated binary & exit"
     }
   };
+
+  function renderHintLinks(dlHint, links) {
+    if (!dlHint || !Array.isArray(links)) return;
+    dlHint.replaceChildren(document.createTextNode("Also: "));
+    links.forEach((item, idx) => {
+      if (idx > 0) dlHint.appendChild(document.createTextNode(" · "));
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.textContent = item.label;
+      if (item.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      } else {
+        a.setAttribute("download", "");
+      }
+      dlHint.appendChild(a);
+    });
+  }
 
   function setupOsTabs() {
     const tabs = document.querySelectorAll(".os-tab");
@@ -77,7 +113,9 @@
         dlTitle.textContent = cfg.title;
         dlDesc.textContent = cfg.desc;
         dlBtn.textContent = cfg.btn;
-        dlHint.textContent = cfg.hint;
+        dlBtn.href = cfg.url;
+        dlBtn.setAttribute("download", "");
+        renderHintLinks(dlHint, cfg.links);
         dlCode.textContent = cfg.code;
       });
     });
@@ -313,12 +351,21 @@
     const labels = {
       windows: "⬇ Download Free for Windows (x64 / ARM64)",
       macos: "⬇ Download Free for macOS (Apple Silicon / Intel)",
-      linux: "⬇ Download Free for Linux (AppImage / Binary)"
+      linux: "⬇ Download Free for Linux (x86_64)"
     };
+    const directUrl = (OS_DATA[os] && OS_DATA[os].url) || OS_DATA.windows.url;
     const heroBtn = document.getElementById("hero-dl-btn");
     const closingBtn = document.getElementById("closing-dl-btn");
-    if (heroBtn) heroBtn.textContent = labels[os];
-    if (closingBtn) closingBtn.textContent = labels[os];
+    if (heroBtn) {
+      heroBtn.textContent = labels[os];
+      heroBtn.href = directUrl;
+      heroBtn.setAttribute("download", "");
+    }
+    if (closingBtn) {
+      closingBtn.textContent = labels[os];
+      closingBtn.href = directUrl;
+      closingBtn.setAttribute("download", "");
+    }
 
     const matchingTab = document.querySelector(`.os-tab[data-os="${os}"]`);
     if (matchingTab) matchingTab.click();
@@ -400,7 +447,7 @@
       { label: "Sponsor $5/mo Cloudflare D1", tag: "#sponsor", href: "#sponsor" },
       { label: "Privacy Policy", tag: "Legal", href: "./privacy.html" },
       { label: "Terms of Use", tag: "Legal", href: "./terms.html" },
-      { label: "GitHub Releases", tag: "External", href: "https://github.com/karthikeyanV2K/ZC/releases", external: true }
+      { label: "GitHub Releases", tag: "External", href: "https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases", external: true }
     ];
 
     function render(filter) {
