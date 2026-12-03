@@ -1,0 +1,10 @@
+name = "zc-oauth-broker"
+main = "worker/oauth.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+GOOGLE_CLIENT_ID = "77446669939-9945tl7pbl1sg5qi3epjc971r9l4otg7.apps.googleusercontent.com"
+
+# Store GOOGLE_CLIENT_SECRET securely in Cloudflare (never in Git):
+#   npx wrangler secret put GOOGLE_CLIENT_SECRET --config wrangler.oauth.toml
