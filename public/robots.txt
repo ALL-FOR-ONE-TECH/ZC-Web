@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://karthikeyanv2k.github.io/ZC-Web/sitemap.xml
+Sitemap: https://zero-channel.afot.in/sitemap.xml

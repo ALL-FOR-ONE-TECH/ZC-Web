@@ -4,11 +4,11 @@
 
 ## Product
 
-- Website: https://karthikeyanv2k.github.io/ZC-Web/
-- Features and screenshots: https://karthikeyanv2k.github.io/ZC-Web/#features
-- Platform downloads: https://karthikeyanv2k.github.io/ZC-Web/#download
-- FAQ: https://karthikeyanv2k.github.io/ZC-Web/#faq
-- Project: https://github.com/karthikeyanV2K/ZC
+- Website: https://zero-channel.afot.in/
+- Features and screenshots: https://zero-channel.afot.in/#features
+- Platform downloads: https://zero-channel.afot.in/#download
+- FAQ: https://zero-channel.afot.in/#faq
+- Distribution Hub: https://github.com/ALL-FOR-ONE-TECH/ZC-Web
 - Releases: https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases
 - Sponsor: https://github.com/sponsors/karthikeyanV2K
 
