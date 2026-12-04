@@ -18,6 +18,7 @@
   <meta property="og:title" content="Zero-Channel — Private P2P Discord, Slack &amp; Teams Alternative" />
   <meta property="og:description" content="Pure-Rust E2EE P2P chat, 48kHz Opus voice/video calls, 60FPS DXGI screen sharing, and local bot automation. Zero central servers, zero Electron bloat, zero telemetry." />
   <meta property="og:image" content="https://karthikeyanv2k.github.io/ZC-Web/assets/app-preview.png" />
+  <meta property="og:image:alt" content="Zero-Channel desktop app showing private chat and voice channels" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://karthikeyanv2k.github.io/ZC-Web/" />
@@ -42,7 +43,7 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Zero-Channel is a free, open-source, end-to-end encrypted P2P voice, video, and chat application built in pure Rust with zero central servers, zero Electron bloat, and zero telemetry.",
+    "description": "Zero-Channel is a free-to-use, end-to-end encrypted P2P voice, video, and chat application built in pure Rust with zero central servers, zero Electron bloat, and zero telemetry.",
     "downloadUrl": "https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest",
     "softwareVersion": "2.0.3",
     "author": {
@@ -69,6 +70,10 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Zero-Channel","url":"https://karthikeyanv2k.github.io/ZC-Web/","description":"Free peer-to-peer desktop chat, voice, screen sharing, and file sharing."}
+  </script>
+
   <!-- FAQ JSON-LD for Search Rich Results -->
   <script type="application/ld+json">
   {
@@ -77,10 +82,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Is Zero-Channel really free and open source?",
+        "name": "Is Zero-Channel free to use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Zero-Channel is 100% free and open-source under the MIT License with Sovereign Node EULA Rider. Source code is on GitHub at github.com/karthikeyanV2K/ZC."
+          "text": "Yes. Zero-Channel is free to use, but it is not open source. There are no premium tiers or required subscriptions."
         }
       },
       {
@@ -132,9 +137,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="alternate" type="text/plain" title="Zero-Channel information for AI assistants" href="./llms.txt" />
+  <meta name="theme-color" content="#060a0f" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -149,14 +156,14 @@
         <img src="./assets/logo.png" alt="Zero-Channel Logo" class="brand-logo" width="36" height="36" />
         <div class="brand-meta">
           <span class="brand-text">Zero-Channel</span>
-          <span class="brand-tag mono">v2.0.3 • Pure Rust • Free &amp; Open Source</span>
+          <span class="brand-tag mono">v2.0.3 • Pure Rust • Free to use</span>
         </div>
       </a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#sovereignty">Sovereignty</a>
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#sovereignty">Privacy</a>
         <a href="#features">Features</a>
         <a href="#screenshots">Showcase</a>
-        <a href="#compare">Matrix</a>
+        <a href="#compare">Compare</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
         <a href="#sponsor" class="nav-sponsor">♥ Sponsor</a>
@@ -164,7 +171,7 @@
           <span>⌘K</span>
         </button>
       </nav>
-      <button type="button" class="nav-toggle" aria-label="Toggle navigation" id="nav-toggle">☰</button>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav" id="nav-toggle">☰</button>
     </div>
   </header>
 
@@ -175,38 +182,33 @@
         <div class="hero-copy">
           <div class="badge-pill">
             <span class="dot"></span>
-            <span>Pure Rust • End-to-End Encrypted • Zero Central Servers</span>
+            <span>PURE RUST • NOISE_IKPSK2 • ZERO CENTRAL SERVERS</span>
           </div>
           <h1>
-            Your Voice. Your Keys.<br />
-            <span class="gradient-text">Zero Middlemen.</span>
+            Kill the server.<br /><span class="gradient-text">Ditch the middleman.</span>
           </h1>
-          <p class="hero-sub">
-            Crystal-clear <strong>48kHz voice</strong>, <strong>60FPS screen sharing</strong>, and encrypted team
-            channels — running peer-to-peer in pure Rust. No corporate servers. No browser bloat.
-            No one listening in.
-          </p>
+          <p class="hero-sub">Pure-Rust P2P warfare against bloated Electron apps and snooping cloud servers. End-to-end encrypted chat, 48kHz Opus voice, and 60FPS DXGI screen share — direct from machine to machine.</p>
           <div class="hero-actions">
-            <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannelSetup.exe" class="btn btn-primary btn-lg" id="hero-dl-btn" download>
-              ⬇ Download Free — Windows, macOS, Linux
+            <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannel-v2.0.3.msi" class="btn btn-primary btn-lg" id="hero-dl-btn" download>
+              ⬇ Download Windows MSI — Recommended
             </a>
             <a
-              href="https://github.com/karthikeyanV2K/ZC"
+              href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline"
             >
-              View Source on GitHub ↗
+              Releases &amp; Checksums ↗
             </a>
           </div>
           <p class="hero-microcopy mono" id="hero-microcopy">
-            No account • No phone number • No telemetry • MIT Licensed
+            No account • No phone number • No telemetry • Free to use
           </p>
 
           <div class="trust-bar">
             <div class="trust-item">
               <span class="trust-icon">🔓</span>
-              <span>MIT Licensed</span>
+              <span>Free to use</span>
             </div>
             <div class="trust-item">
               <span class="trust-icon">🛡️</span>
@@ -218,7 +220,7 @@
             </div>
             <div class="trust-item">
               <span class="trust-icon">💰</span>
-              <span>100% Free Forever</span>
+              <span>No subscription</span>
             </div>
           </div>
         </div>
@@ -242,7 +244,7 @@
             />
           </div>
           <div class="floating-chip chip-tl mono">
-            <span class="chip-dot"></span> Noise_IK + Ed25519 Franking Proofs
+            <span class="chip-dot"></span> PRIVATE BY DESIGN
           </div>
           <div class="floating-chip chip-br mono">
             Memory Guard: 298.1 MB • Tunnel: Cloudflare Up
@@ -251,7 +253,41 @@
       </div>
     </section>
 
+    <!-- ═══════════════════════ KINETIC CAPABILITY MARQUEE ═══════════════════════ -->
+    <div class="zc-marquee" aria-hidden="true">
+      <div class="zc-marquee-track mono">
+        <span>NOISE_IKPSK2</span><span class="sep">✦</span>
+        <span>CHACHA20-POLY1305</span><span class="sep">✦</span>
+        <span>60FPS DXGI CAPTURE</span><span class="sep">✦</span>
+        <span>48KHZ OPUS VOICE</span><span class="sep">✦</span>
+        <span>PURE RUST NATIVE</span><span class="sep">✦</span>
+        <span>ZERO ELECTRON BLOAT</span><span class="sep">✦</span>
+        <span>ED25519 IDENTITY</span><span class="sep">✦</span>
+        <span>BURN-ON-READ VAULT</span><span class="sep">✦</span>
+        <span>NOISE_IKPSK2</span><span class="sep">✦</span>
+        <span>CHACHA20-POLY1305</span><span class="sep">✦</span>
+        <span>60FPS DXGI CAPTURE</span><span class="sep">✦</span>
+        <span>48KHZ OPUS VOICE</span><span class="sep">✦</span>
+        <span>PURE RUST NATIVE</span><span class="sep">✦</span>
+        <span>ZERO ELECTRON BLOAT</span><span class="sep">✦</span>
+        <span>ED25519 IDENTITY</span><span class="sep">✦</span>
+        <span>BURN-ON-READ VAULT</span><span class="sep">✦</span>
+      </div>
+    </div>
+
     <!-- ═══════════════════════ THE SOVEREIGN STANDARD ═══════════════════════ -->
+    <section class="why-section section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="why-heading"><div><span class="eyebrow">01 // SOVEREIGN STANDARD</span><h2 id="why-title">Built to break<br /><em>central chokepoints.</em></h2></div><p>No cloud database. No Chromium tax. No Nitro paywall. Just raw peer-to-peer speed running natively on your metal.</p></div>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-number">01 // CRYPTOGRAPHY</span><h3>Keys on your silicon.</h3><p>Every packet is sealed with Noise_IKpsk2 &amp; ChaCha20-Poly1305 before it ever touches a socket.</p><a href="#sovereignty">Inspect the crypto <span aria-hidden="true">→</span></a></article>
+          <article class="why-card"><span class="why-number">02 // ZERO BLOAT</span><h3>Native Rust. Not a browser.</h3><p>Electron apps burn 800 MB of RAM just to render chat. Zero-Channel runs native egui + wgpu at ~298 MB.</p><a href="#features">Explore the engine <span aria-hidden="true">→</span></a></article>
+          <article class="why-card"><span class="why-number">03 // INDEPENDENCE</span><h3>No phone. No cloud. No master.</h3><p>Ed25519 cryptographic handle, Cloudflare/LAN tunnel bridging, and burn-on-read .zc_vault drops.</p><a href="#download">Deploy your node <span aria-hidden="true">→</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ SOVEREIGNTY & INTERACTIVE PROOF LAB ═══════════════════════ -->
     <section id="sovereignty" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -505,11 +541,12 @@
     <section id="screenshots" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">SEE IT IN ACTION</span>
-          <h2>Real Screenshots. Real App.</h2>
-          <p>No mockups, no Figma renders — live captures from Zero-Channel running natively on Windows.</p>
+          <span class="eyebrow">02 // LIVE SHOWCASE</span>
+          <h2>Live captures. Zero mockups.</h2>
+          <p>Real frames from Zero-Channel running natively in Rust on Windows — zero Electron, zero browser wrappers.</p>
         </div>
 
+        <p class="gallery-instruction">EXPLORE THE APP <span aria-hidden="true">↓</span></p>
         <div class="gallery-tabs" role="tablist" aria-label="Screenshot Gallery">
           <button type="button" class="gallery-tab active" data-gallery="mesh" role="tab" aria-selected="true">Mesh Chat</button>
           <button type="button" class="gallery-tab" data-gallery="voice" role="tab" aria-selected="false">Voice Stage</button>
@@ -633,7 +670,7 @@
               </tr>
               <tr>
                 <td>Price</td>
-                <td class="col-zc good">Free &amp; Open Source</td>
+                <td class="col-zc good">Free to use</td>
                 <td class="muted-cell">Free + Nitro Upsell</td>
                 <td class="bad">Paid Plans</td>
                 <td class="good">Free &amp; Open Source</td>
@@ -689,11 +726,12 @@
     <section id="download" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">CROSS-PLATFORM NATIVE BINARIES</span>
-          <h2>Install Once. Auto-Update Forever.</h2>
-          <p>Every release is built via GitHub Actions CI/CD and verified by SHA-256 + Ed25519 signatures.</p>
+          <span class="eyebrow">05 // NATIVE BINARIES &amp; VERIFICATION</span>
+          <h2>Deploy your node.</h2>
+          <p>Download the native binary for your OS, verify its SHA-256 hash against <code>checksums.txt</code>, and spin up your identity in seconds.</p>
         </div>
 
+        <div class="install-steps" aria-label="Getting started"><div><b>01</b><span>Pick your OS &amp; arch</span></div><div><b>02</b><span>Verify SHA-256 &amp; install</span></div><div><b>03</b><span>Own your wire</span></div></div>
         <div class="os-tabs" role="tablist" aria-label="Operating System Downloads">
           <button type="button" class="os-tab active" data-os="windows" role="tab" aria-selected="true">Windows</button>
           <button type="button" class="os-tab" data-os="macos" role="tab" aria-selected="false">macOS</button>
@@ -705,22 +743,23 @@
             <span class="mono download-arch" id="dl-arch">Windows 10/11 • x86_64 &amp; ARM64</span>
             <h3 id="dl-title">Zero-Channel for Windows</h3>
             <p id="dl-desc">
-              Per-user silent install into <code>%LOCALAPPDATA%\ZeroChannel\</code> with zero UAC prompts.
+              The MSI is the recommended Windows download. Setup EXE and portable builds are available below.
               Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.
             </p>
             <div class="download-actions">
               <a
-                href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannelSetup.exe"
+                href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannel-v2.0.3.msi"
                 class="btn btn-primary"
                 id="dl-btn"
                 download
-              >⬇ Download ZeroChannelSetup.exe</a>
+              >⬇ Download MSI — Recommended</a>
               <span class="mono dl-hint" id="dl-hint">
                 Also:
-                <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannel-v2.0.3.msi" download>.msi Installer</a> ·
+                <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannelSetup.exe" download>Setup .exe alternative</a> ·
                 <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/zero-channel-windows-x86_64.exe" download>Portable x64 .exe</a> ·
                 <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/zero-channel-windows-arm64.exe" download>ARM64 .exe</a> ·
                 <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/zero-channel-windows-arm64.zip" download>ARM64 .zip</a> ·
+                <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/checksums.txt" target="_blank" rel="noopener noreferrer">SHA-256 Checksums</a> ·
                 <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases" target="_blank" rel="noopener noreferrer">All Releases ↗</a>
               </span>
             </div>
@@ -740,19 +779,14 @@
     <section id="faq" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-          <h2>Got Questions?</h2>
+          <span class="eyebrow">06 // TECHNICAL FAQ</span>
+          <h2>Straight answers.</h2>
         </div>
 
         <div class="faq-grid">
           <details class="glass-card faq-item" open>
-            <summary><h3>Is Zero-Channel really free and open source?</h3></summary>
-            <p>
-              Yes. 100% free under the <a href="https://github.com/karthikeyanV2K/ZC/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-              with a Sovereign Node EULA Rider. Full source code is on
-              <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">GitHub</a>.
-              No premium tiers, no Nitro, no upsells.
-            </p>
+            <summary><h3>Is Zero-Channel free to use?</h3></summary>
+            <p>Yes. Zero-Channel is free to use, but it is not open source. There are no premium tiers, required subscriptions, or paid upgrades.</p>
           </details>
 
           <details class="glass-card faq-item">
@@ -826,8 +860,8 @@
         <div class="sponsor-panel glass-card">
           <div class="sponsor-top">
             <div>
-              <span class="eyebrow sponsor-eyebrow">OPEN INFRASTRUCTURE &amp; DEVELOPMENT FUND</span>
-              <h2>Free for Everyone. Powered by Community.</h2>
+              <span class="eyebrow sponsor-eyebrow">07 // ZERO VCs • ZERO ADS</span>
+              <h2>Free forever. Funded by operators.</h2>
               <p class="sponsor-desc">
                 Zero-Channel has no ads, no investors, and no paid tiers. Your one-time or monthly GitHub
                 Sponsorship keeps our blind discovery relay above free-tier limits and directly funds new
@@ -868,7 +902,7 @@
               <ul class="funding-list">
                 <li><strong>$5/mo Relay &amp; D1 Scale:</strong> Upgrades to <strong>10M+ requests/mo</strong>, <strong>25B D1 rows read</strong> &amp; zero daily rate-limit caps.</li>
                 <li><strong>More Development:</strong> Funds <strong>iOS &amp; Android mobile apps</strong>, notarized macOS builds &amp; faster multi-region tunnel bridges.</li>
-                <li><strong>100% Independent:</strong> Keeps Zero-Channel open-source, ad-free, and free for every user forever.</li>
+                <li><strong>100% Independent:</strong> Helps keep Zero-Channel free to use, ad-free, and independent.</li>
               </ul>
             </div>
           </div>
@@ -909,7 +943,7 @@
         <h2>Take Back Your Signal.</h2>
         <p>Install Zero-Channel in seconds, generate your local Ed25519 identity, and invite your crew directly.</p>
         <div class="closing-actions">
-          <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannelSetup.exe" class="btn btn-primary btn-lg" id="closing-dl-btn" download>⬇ Download Zero-Channel Free</a>
+          <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases/latest/download/ZeroChannel-v2.0.3.msi" class="btn btn-primary btn-lg" id="closing-dl-btn" download>⬇ Download Windows MSI — Recommended</a>
           <a href="#sponsor" class="btn btn-secondary">♥ Support $5/mo D1 Relay</a>
         </div>
       </div>
@@ -936,28 +970,27 @@
             <a href="#compare">Compare</a>
           </div>
           <div class="footer-col">
-            <h4>Developers</h4>
-            <a href="https://github.com/karthikeyanV2K/ZC" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <h4>Project</h4>
+            <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web" target="_blank" rel="noopener noreferrer">Distribution Hub</a>
             <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a href="https://github.com/karthikeyanV2K/ZC/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documentation</a>
+            <a href="#architecture">Architecture</a>
             <a href="https://github.com/ALL-FOR-ONE-TECH/ZC-Web/issues" target="_blank" rel="noopener noreferrer">Report Bug / Feature</a>
           </div>
           <div class="footer-col">
             <h4>Legal</h4>
             <a href="./privacy.html">Privacy Policy</a>
             <a href="./terms.html">Terms of Use</a>
-            <a href="https://github.com/karthikeyanV2K/ZC/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
           </div>
           <div class="footer-col">
             <h4>Community</h4>
             <a href="https://github.com/sponsors/karthikeyanV2K?frequency=one-time&amp;sponsor=karthikeyanV2K" target="_blank" rel="noopener noreferrer">Sponsor</a>
-            <a href="https://github.com/karthikeyanV2K/ZC/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
+            <a href="https://afot.in/support/" target="_blank" rel="noopener noreferrer">Support Portal</a>
             <a href="https://github.com/karthikeyanV2K" target="_blank" rel="noopener noreferrer">@karthikeyanV2K</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Zero-Channel Sovereign Mesh Contributors. MIT License.</span>
+        <span>© 2026 Zero-Channel</span>
         <div class="footer-links">
           <a href="./privacy.html">Privacy</a>
           <a href="./terms.html">Terms</a>

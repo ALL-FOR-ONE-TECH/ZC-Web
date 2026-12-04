@@ -1,0 +1,15 @@
+# Zero-Channel
+
+> Zero-Channel is a free-to-use desktop communication application built in Rust for peer-to-peer chat, voice, screen sharing, and file sharing.
+
+## Product
+
+- Website: https://karthikeyanv2k.github.io/ZC-Web/
+- Features and screenshots: https://karthikeyanv2k.github.io/ZC-Web/#features
+- Platform downloads: https://karthikeyanv2k.github.io/ZC-Web/#download
+- FAQ: https://karthikeyanv2k.github.io/ZC-Web/#faq
+- Project: https://github.com/karthikeyanV2K/ZC
+- Releases: https://github.com/ALL-FOR-ONE-TECH/ZC-Web/releases
+- Sponsor: https://github.com/sponsors/karthikeyanV2K
+
+Zero-Channel describes itself as a native alternative to services such as Discord, Slack, and Teams, with end-to-end encrypted peer-to-peer communication and local cryptographic identity. A discovery service can assist peers in finding each other. It is free to use but is not open source. See the website and release pages for current features and platform availability.

@@ -21,11 +21,11 @@
     windows: {
       arch: "Windows 10/11 • x86_64 & ARM64",
       title: "Zero-Channel for Windows",
-      desc: "Per-user silent install into %LOCALAPPDATA%\\ZeroChannel\\ with zero UAC prompts. Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.",
-      btn: "⬇ Download ZeroChannelSetup.exe",
-      url: `${RELEASE_BASE}/ZeroChannelSetup.exe`,
+      desc: "The MSI is the recommended Windows download. Setup EXE and portable builds are available below. Supports ~2s Direct Self-Swap and native DXGI 60FPS screen capture.",
+      btn: "⬇ Download MSI — Recommended",
+      url: `${RELEASE_BASE}/ZeroChannel-v2.0.3.msi`,
       links: [
-        { label: ".msi Installer", url: `${RELEASE_BASE}/ZeroChannel-v2.0.3.msi` },
+        { label: "Setup .exe alternative", url: `${RELEASE_BASE}/ZeroChannelSetup.exe` },
         { label: "Portable x64 .exe", url: `${RELEASE_BASE}/zero-channel-windows-x86_64.exe` },
         { label: "ARM64 .exe", url: `${RELEASE_BASE}/zero-channel-windows-arm64.exe` },
         { label: "ARM64 .zip", url: `${RELEASE_BASE}/zero-channel-windows-arm64.zip` },
@@ -188,12 +188,16 @@
     const toggle = document.getElementById("nav-toggle");
     const nav = document.querySelector(".nav");
     if (!toggle || !nav) return;
+    const setOpen = (isOpen) => {
+      nav.classList.toggle("open", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    };
     toggle.addEventListener("click", () => {
-      nav.classList.toggle("open");
+      setOpen(!nav.classList.contains("open"));
     });
     // Close on nav link click
     nav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => nav.classList.remove("open"));
+      a.addEventListener("click", () => setOpen(false));
     });
   }
 
@@ -349,7 +353,7 @@
   function applyOsAutoDetect() {
     const os = detectOs();
     const labels = {
-      windows: "⬇ Download Free for Windows (x64 / ARM64)",
+      windows: "⬇ Download Windows MSI — Recommended",
       macos: "⬇ Download Free for macOS (Apple Silicon / Intel)",
       linux: "⬇ Download Free for Linux (x86_64)"
     };
@@ -516,4 +520,23 @@
   setupCommandPalette();
   if (refreshBtn) refreshBtn.addEventListener("click", loadSponsors);
   loadSponsors();
+})();
+
+// Reveal content only when motion and IntersectionObserver are available.
+(() => {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const elements = document.querySelectorAll('.section-head, .why-heading, .why-card, .feature-visual-card, .gallery-panel, .download-card, .sponsor-panel, .closing-box');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  elements.forEach((element) => {
+    element.classList.add('reveal');
+    observer.observe(element);
+  });
+  document.documentElement.classList.add('motion-ready');
 })();
